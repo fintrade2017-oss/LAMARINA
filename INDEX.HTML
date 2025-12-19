@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>La Marina de la Porcada</title>
+    <style>
+        /* --- PALETA DE COLORES Y VARIABLES --- */
+        :root {
+            --primary-blue: #005a8c; /* Azul marino profundo */
+            --secondary-blue: #0077be; /* Azul claro/acento */
+            --light-blue: #e6f2ff; /* Azul muy claro para fondos */
+            --dark-text: #333;
+            --light-text: #f4f4f4;
+            --white: #ffffff;
+        }
+
+        /* --- ESTILOS GLOBALES --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: var(--dark-text);
+            background-color: var(--white);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* --- BOTÓN DE IDIOMA --- */
+        #lang-toggle {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 1000;
+            padding: 10px 15px;
+            background-color: var(--secondary-blue);
+            color: var(--white);
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 1em;
+            font-weight: bold;
+            transition: background-color 0.3s;
+        }
+
+        #lang-toggle:hover {
+            background-color: var(--primary-blue);
+        }
+
+        /* --- SECCIÓN DE PORTADA (HERO) --- */
+        .hero {
+            height: 100vh;
+            background: linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.4)), url('images/portada.png') no-repeat center center/cover;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: var(--white);
+            padding: 20px;
+        }
+
+        .floating-logo {
+            max-width: 250px; /* Tamaño ajustable del logo */
+            margin-bottom: 30px;
+            animation: float 4s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-15px); }
+        }
+
+        .hero h1 {
+            font-size: 3.5em;
+            text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.7);
+            margin-bottom: 10px;
+        }
+
+        .hero p {
+            font-size: 1.5em;
+            max-width: 800px;
+        }
+
+        /* --- SECCIONES DE CONTENIDO --- */
+        section {
+            padding: 60px 0;
+        }
+
+        section:nth-of-type(even) {
+            background-color: var(--light-blue);
+        }
+
+        h2 {
+            text-align: center;
+            font-size: 2.5em;
+            margin-bottom: 40px;
+            color: var(--primary-blue);
+        }
+
+        h3 {
+            font-size: 1.8em;
+            color: var(--secondary-blue);
+            margin-bottom: 15px;
+            border-bottom: 2px solid var(--secondary-blue);
+            padding-bottom: 5px;
+        }
+
+        p, li {
+            font-size: 1.1em;
+            margin-bottom: 10px;
+        }
+        
+        ul {
+            list-style-type: none;
+            padding-left: 20px;
+        }
+
+        ul li::before {
+            content: "⚓";
+            color: var(--secondary-blue);
+            font-weight: bold;
+            display: inline-block;
+            width: 1em;
+            margin-left: -1em;
+        }
+
+        /* --- TABLAS DE MEMBRESÍAS --- */
+        .table-container {
+            overflow-x: auto;
+            margin-bottom: 40px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px auto;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+
+        th, td {
+            padding: 15px;
+            text-align: left;
+            border: 1px solid #ddd;
+        }
+
+        th {
+            background-color: var(--primary-blue);
+            color: var(--white);
+            font-weight: bold;
+        }
+
+        tr:nth-child(even) {
+            background-color: var(--light-blue);
+        }
+
+        tr:hover {
+            background-color: #cce5ff;
+        }
+
+        /* --- TARJETAS DE NIVELES DE MEMBRESÍA --- */
+        .membership-cards {
+            display: flex;
+            justify-content: space-around;
+            gap: 20px;
+            flex-wrap: wrap;
+            margin-top: 40px;
+        }
+
+        .card {
+            background: var(--white);
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            padding: 25px;
+            flex: 1;
+            min-width: 300px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 8px 16px rgba(0,0,0,0.2);
+        }
+
+        .card h3 {
+            text-align: center;
+            margin-top: 0;
+        }
+
+        /* --- IMÁGENES DEL CONTENIDO --- */
+        .content-image {
+            display: block;
+            max-width: 80%;
+            margin: 30px auto;
+            border-radius: 8px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+
+        .final-image {
+            display: block;
+            width: 250px;
+            margin: 40px auto;
+        }
+
+        /* --- FOOTER --- */
+        footer {
+            background-color: var(--primary-blue);
+            color: var(--light-text);
+            text-align: center;
+            padding: 20px;
+        }
+
+        footer p {
+            margin: 0;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Botón para cambiar de idioma -->
+    <button id="lang-toggle" onclick="toggleLanguage()">EN</button>
+
+    <!-- Página 1: Portada -->
+    <header class="hero">
+        <img src="images/logo.png" alt="La Marina de la Porcada Logo" class="floating-logo">
+        <h1 data-es="Privilegios Náuticos: Un Legado en el Mar" data-en="Nautical Privileges: A Legacy at Sea">Privilegios Náuticos: Un Legado en el Mar</h1>
+        <p data-es="Guía Exclusiva de Beneficios por Nivel de Membresía" data-en="Exclusive Guide to Benefits by Membership Level">Guía Exclusiva de Beneficios por Nivel de Membresía</p>
+    </header>
+
+    <main class="container">
+        <!-- Página 2: Filosofía de la Marina -->
+        <section id="philosophy">
+            <h2 data-es="Filosofía de la Marina" data-en="Marina Philosophy">Filosofía de la Marina</h2>
+            <p data-es="Bienvenido a un ecosistema donde el lujo no tiene límites. En La Porcada, su inversión no solo adquiere metros cuadrados, sino un acceso vitalicio a las experiencias náuticas más refinadas del Caribe." data-en="Welcome to an ecosystem where luxury has no limits. At La Porcada, your investment not only acquires square meters, but a lifetime access to the most refined nautical experiences in the Caribbean.">
+                Bienvenido a un ecosistema donde el lujo no tiene límites. En La Porcada, su inversión no solo adquiere metros cuadrados, sino un acceso vitalicio a las experiencias náuticas más refinadas del Caribe.
+            </p>
+            <ul>
+                <li data-es="<strong>Adventure Hub (Punto de Acceso al Mar):</strong> El corazón de nuestra vida social y deportiva." data-en="<strong>Adventure Hub (Sea Access Point):</strong> The heart of our social and sports life."><strong>Adventure Hub (Punto de Acceso al Mar):</strong> El corazón de nuestra vida social y deportiva.</li>
+                <li data-es="<strong>Ubicación Estratégica:</strong> Situado entre las Cabañas sobre el Agua y las Villas, ofreciendo un acceso privilegiado." data-en="<strong>Strategic Location:</strong> Located between the Overwater Bungalows and the Villas, offering privileged access."><strong>Ubicación Estratégica:</strong> Situado entre las Cabañas sobre el Agua y las Villas, ofreciendo un acceso privilegiado.</li>
+                <li data-es="<strong>Chillout/Chiringuito:</strong> Un centro social exclusivo para patrones y propietarios, diseñado para la relajación y el networking." data-en="<strong>Chillout/Chiringuito:</strong> An exclusive social center for skippers and owners, designed for relaxation and networking."><strong>Chillout/Chiringuito:</strong> Un centro social exclusivo para patrones y propietarios, diseñado para la relajación y el networking.</li>
+            </ul>
+        </section>
+
+        <!-- Página 3: El Menú de Membresías -->
+        <section id="memberships">
+            <h2 data-es="El Menú de Membresías" data-en="The Menu of Memberships">El Menú de Membresías</h2>
+            <p data-es="Un modelo de exclusividad total basado en membresías. La Marina y el Punto de Acceso al Mar son beneficios tangibles que justifican las cuotas anuales." data-en="A model of total exclusivity based on memberships. The Marina and the Sea Access Point are tangible benefits that justify the annual fees.">
+                Un modelo de exclusividad total basado en membresías. La Marina y el Punto de Acceso al Mar son beneficios tangibles que justifican las cuotas anuales.
+            </p>
+
+            <!-- Tabla Comparativa General -->
+            <div class="table-container">
+                <h3 data-es="Cuadro Comparativo de Beneficios" data-en="Comparative Chart of Benefits">Cuadro Comparativo de Beneficios</h3>
+                <table>
+                    <thead>
+                        <tr>
+                            <th data-es="CATEGORÍA" data-en="CATEGORY">CATEGORÍA</th>
+                            <th data-es="EXPLORER" data-en="EXPLORER">EXPLORER</th>
+                            <th data-es="RESIDENCE (Propietarios)" data-en="RESIDENCE (Owners)">RESIDENCE (Propietarios)</th>
+                            <th data-es="LEGACY (Élite)" data-en="LEGACY (Elite)">LEGACY (Élite)</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td data-es="Acceso Náutico" data-en="Nautical Access">Acceso Náutico</td>
+                            <td data-es="Acceso bajo reserva" data-en="Access by reservation">Acceso bajo reserva</td>
+                            <td data-es="Acceso Total y Permanente" data-en="Total and Permanent Access">Acceso Total y Permanente</td>
+                            <td data-es="Acceso Preferente y Vitalicio" data-en="Preferential and Lifetime Access">Acceso Preferente y Vitalicio</td>
+                        </tr>
+                        <tr>
+                            <td data-es="Servicios de Marina" data-en="Marina Services">Servicios de Marina</td>
+                            <td data-es="15% Desc. en Atraque" data-en="15% Disc. on Berthing">15% Desc. en Atraque</td>
+                            <td data-es="30% Desc. en Atraque" data-en="30% Disc. on Berthing">30% Desc. en Atraque</td>
+                            <td data-es="Atraque VIP Sin Costo (Día)" data-en="VIP Berthing No Cost (Day)">Atraque VIP Sin Costo (Día)</td>
+                        </tr>
+                        <tr>
+                            <td data-es="Deportes de Agua" data-en="Water Sports">Deportes de Agua</td>
+                            <td data-es="1h Diaria (No motorizados)" data-en="1h Daily (Non-motorized)">1h Diaria (No motorizados)</td>
+                            <td data-es="Ilimitado (No motorizados)" data-en="Unlimited (Non-motorized)">Ilimitado (No motorizados)</td>
+                            <td data-es="Ilimitado + Guía Privado" data-en="Unlimited + Private Guide">Ilimitado + Guía Privado</td>
+                        </tr>
+                        <tr>
+                            <td data-es="Motos de Agua" data-en="Jet Skis">Motos de Agua</td>
+                            <td data-es="Tarifa Estándar ($120)" data-en="Standard Rate ($120)">Tarifa Estándar ($120)</td>
+                            <td data-es="Tarifa Propietario ($80)" data-en="Owner Rate ($80)">Tarifa Propietario ($80)</td>
+                            <td data-es="Bonos Mensuales de Cortesía" data-en="Monthly Courtesy Bonuses">Bonos Mensuales de Cortesía</td>
+                        </tr>
+                        <tr>
+                            <td data-es="Conserjería" data-en="Concierge">Conserjería</td>
+                            <td data-es="Asistencia en Recepción" data-en="Reception Assistance">Asistencia en Recepción</td>
+                            <td data-es="Conserje de Villa Dedicado" data-en="Dedicated Villa Concierge">Conserje de Villa Dedicado</td>
+                            <td data-es="Mayordomo Náutico 24/7" data-en="Nautical Butler 24/7">Mayordomo Náutico 24/7</td>
+                        </tr>
+                        <tr>
+                            <td data-es="Zona Chillout" data-en="Chillout Area">Zona Chillout</td>
+                            <td data-es="Prioridad en Reservas" data-en="Priority in Reservations">Prioridad en Reservas</td>
+                            <td data-es="Área VIP para Propietarios" data-en="VIP Area for Owners">Área VIP para Propietarios</td>
+                            <td data-es="Cabaña Privada Reservada" data-en="Reserved Private Cabin">Cabaña Privada Reservada</td>
+                        </tr>
+                        <tr>
+                            <td data-es="Transfer Privado" data-en="Private Transfer">Transfer Privado</td>
+                            <td data-es="Carrito de Golf" data-en="Golf Cart">Carrito de Golf</td>
+                            <td data-es="Lancha de Cortesía" data-en="Courtesy Boat">Lancha de Cortesía</td>
+                            <td data-es="Yate de Enlace Personalizado" data-en="Custom Link Yacht">Yate de Enlace Personalizado</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            
+            <!-- Detalle de la Experiencia por Nivel -->
+            <h3 data-es="Detalle de la Experiencia por Nivel" data-en="Detail of the Experience by Level">Detalle de la Experiencia por Nivel</h3>
+            <div class="membership-cards">
+                <div class="card">
+                    <h3 data-es="EXPLORER: El Espíritu Aventurero" data-en="EXPLORER: The Adventurous Spirit">EXPLORER: El Espíritu Aventurero</h3>
+                    <p data-es="Para quienes buscan descubrir el resort con la flexibilidad de un explorador." data-en="For those who seek to discover the resort with the flexibility of an explorer.">Para quienes buscan descubrir el resort con la flexibilidad de un explorador.</p>
+                    <ul>
+                        <li data-es="<strong>Beneficio Estrella:</strong> Descuento garantizado del 15% en todas las actividades de motor." data-en="<strong>Star Benefit:</strong> Guaranteed 15% discount on all motor activities."><strong>Beneficio Estrella:</strong> Descuento garantizado del 15% en todas las actividades de motor.</li>
+                        <li data-es="<strong>Experiencia:</strong> Equipamiento de snorkel y paddle surf disponible diariamente." data-en="<strong>Experience:</strong> Snorkel and paddle surf equipment available daily."><strong>Experiencia:</strong> Equipamiento de snorkel y paddle surf disponible diariamente.</li>
+                        <li data-es="<strong>Social:</strong> Acceso al Adventure Hub con prioridad en la reserva de hamacas." data-en="<strong>Social:</strong> Access to the Adventure Hub with priority for hammock reservations."><strong>Social:</strong> Acceso al Adventure Hub con prioridad en la reserva de hamacas.</li>
+                    </ul>
+                </div>
+                <div class="card">
+                    <h3 data-es="RESIDENCE: El Hogar en el Mar" data-en="RESIDENCE: The Home at Sea">RESIDENCE: El Hogar en el Mar</h3>
+                    <p data-es="Exclusivo para los propietarios de nuestras Villas en Condominio." data-en="Exclusive for owners of our Condominium Villas.">Exclusivo para los propietarios de nuestras Villas en Condominio.</p>
+                    <ul>
+                        <li data-es="<strong>Beneficio Estrella:</strong> Integración total. El Beach Club es la extensión de su sala de estar." data-en="<strong>Star Benefit:</strong> Total integration. The Beach Club is an extension of your living room."><strong>Beneficio Estrella:</strong> Integración total. El Beach Club es la extensión de su sala de estar.</li>
+                        <li data-es="<strong>Logística:</strong> Servicio de 'Boat Setup' (preparamos su embarcación antes de su llegada)." data-en="<strong>Logistics:</strong> 'Boat Setup' service (we prepare your boat before your arrival)."><strong>Logística:</strong> Servicio de "Boat Setup" (preparamos su embarcación antes de su llegada).</li>
+                        <li data-es="<strong>Rentabilidad:</strong> Si alquila su villa, sus huéspedes reciben beneficios nivel Explorer." data-en="<strong>Profitability:</strong> If you rent your villa, your guests receive Explorer level benefits."><strong>Rentabilidad:</strong> Si alquila su villa, sus huéspedes reciben beneficios nivel Explorer.</li>
+                    </ul>
+                </div>
+                <div class="card">
+                    <h3 data-es="LEGACY: El Legado Familiar" data-en="LEGACY: The Family Legacy">LEGACY: El Legado Familiar</h3>
+                    <p data-es="El pináculo de la exclusividad. Un honor transferible de generación en generación." data-en="The pinnacle of exclusivity. A transferable honor from generation to generation.">El pináculo de la exclusividad. Un honor transferible de generación en generación.</p>
+                    <ul>
+                        <li data-es="<strong>Beneficio Estrella:</strong> 'Zero Friction Experience'. Usted no firma facturas." data-en="<strong>Star Benefit:</strong> 'Zero Friction Experience'. You don't sign bills."><strong>Beneficio Estrella:</strong> "Zero Friction Experience". Usted no firma facturas.</li>
+                        <li data-es="<strong>Exclusividad:</strong> Acceso a la 'Gorra de Capitán de Legado', bordada en hilo de oro." data-en="<strong>Exclusivity:</strong> Access to the 'Legacy Captain's Hat', embroidered in gold thread."><strong>Exclusividad:</strong> Acceso a la "Gorra de Capitán de Legado", bordada en hilo de oro.</li>
+                        <li data-es="<strong>Privacidad:</strong> Uso exclusivo de las cabañas sobre el agua más apartadas para eventos." data-en="<strong>Privacy:</strong> Exclusive use of the most remote overwater bungalows for events."><strong>Privacidad:</strong> Uso exclusivo de las cabañas sobre el agua más apartadas para eventos.</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- Página 4: Lifestyle & Merchandising -->
+        <section id="lifestyle">
+            <h2 data-es="Lifestyle & Merchandising" data-en="Lifestyle & Merchandising">Lifestyle & Merchandising</h2>
+            
+            <img src="images/capitan.png" alt="Capitán de La Marina" class="content-image">
+            
+            <h3 data-es="El Kit de Bienvenida al Capitán" data-en="The Captain's Welcome Kit">El Kit de Bienvenida al Capitán</h3>
+            <p data-es="Cada nuevo miembro recibe al ingresar su equipo oficial de La Marina de la Porcada." data-en="Each new member receives their official La Marina de la Porcada gear upon joining.">
+                Cada nuevo miembro recibe al ingresar su equipo oficial de La Marina de la Porcada.
+            </p>
+            <ul>
+                <li data-es="<strong>Gorra de Capitán Premium:</strong> Blanca con bordado dorado y el logotipo azul oficial." data-en="<strong>Premium Captain's Hat:</strong> White with golden embroidery and the official blue logo."><strong>Gorra de Capitán Premium:</strong> Blanca con bordado dorado y el logotipo azul oficial.</li>
+                <li data-es="<strong>Uniforme de Cortesía:</strong> Polo de rayas náuticas y bermudas técnicas de secado rápido." data-en="<strong>Courtesy Uniform:</strong> Nautical striped polo and quick-dry technical shorts."><strong>Uniforme de Cortesía:</strong> Polo de rayas náuticas y bermudas técnicas de secado rápido.</li>
+                <li data-es="<strong>Tarjeta de Miembro en Fibra de Carbono:</strong> Su llave maestra para todos los servicios del resort." data-en="<strong>Carbon Fiber Member Card:</strong> Your master key to all resort services."><strong>Tarjeta de Miembro en Fibra de Carbono:</strong> Su llave maestra para todos los servicios del resort.</li>
+            </ul>
+            
+            <div style="display: flex; justify-content: space-around; align-items: center; gap: 20px; flex-wrap: wrap;">
+                <img src="images/vestimenta1.png" alt="Vestimenta Náutica 1" style="max-width: 45%; height: auto;">
+                <img src="images/vestimenta2.png" alt="Vestimenta Náutica 2" style="max-width: 45%; height: auto;">
+            </div>
+            
+            <h3 data-es="El Detalle que nos Diferencia" data-en="The Detail that Sets Us Apart">El Detalle que nos Diferencia</h3>
+            <p data-es="Para el nivel Legacy, ofrecemos un servicio de mayordomía náutica 24/7. Su mayordomo personal se encargará de cada detalle, desde la preparación de su yate hasta la organización de experiencias exclusivas, garantizando una estancia sin preocupaciones." data-en="For the Legacy level, we offer a 24/7 nautical butler service. Your personal butler will take care of every detail, from preparing your yacht to organizing exclusive experiences, ensuring a worry-free stay.">
+                Para el nivel Legacy, ofrecemos un servicio de mayordomía náutica 24/7. Su mayordomo personal se encargará de cada detalle, desde la preparación de su yate hasta la organización de experiencias exclusivas, garantizando una estancia sin preocupaciones.
+            </p>
+        </section>
+        
+        <!-- Imagen final de la carta -->
+        <img src="images/carta.png" alt="Tarjeta de Miembro" class="final-image">
+
+    </main>
+
+    <!-- Footer con Copyright -->
+    <footer>
+        <p data-es="© 2025 La Marina de la Porcada by TAKYMA INVESTMENT PIONEER" data-en="© 2025 La Marina de la Porcada by TAKYMA INVESTMENT PIONEER">© 2025 La Marina de la Porcada by TAKYMA INVESTMENT PIONEER</p>
+    </footer>
+
+    <script>
+        // Función para cambiar el idioma
+        function toggleLanguage() {
+            const langButton = document.getElementById('lang-toggle');
+            const elements = document.querySelectorAll('[data-en]');
+            
+            // Detectar el idioma actual
+            const currentLang = document.documentElement.lang === 'en' ? 'en' : 'es';
+            const newLang = currentLang === 'en' ? 'es' : 'en';
+
+            // Cambiar el atributo lang en el HTML
+            document.documentElement.lang = newLang;
+
+            // Cambiar el texto del botón
+            langButton.textContent = newLang === 'en' ? 'ES' : 'EN';
+
+            // Cambiar el texto de cada elemento
+            elements.forEach(element => {
+                if (newLang === 'en') {
+                    element.textContent = element.getAttribute('data-en');
+                } else {
+                    element.textContent = element.getAttribute('data-es');
+                }
+            });
+        }
+    </script>
+
+</body>
+</html>
